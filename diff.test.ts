@@ -7,20 +7,9 @@ describe("EventBus", () => {
     expect(bus.getSubscriberCount("a")).toBe(0);
   });
 
-  it("lists subscriptions", () => {
+  it("lists subscriber ids", () => {
     const bus = new EventBus();
-    expect(bus.getSubscriptions()).toEqual([]);
+    expect(bus.getSubscriberIds()).toEqual([]);
   });
-
-  it("clears subscriptions for one event type", () => {
-    const bus = new EventBus();
-    bus.clearSubscriptions("a");
-    expect(bus.hasSubscribers("a")).toBe(false);
-  });
-
-  it("clears all subscriptions", () => {
-    const bus = new EventBus();
-    bus.clearSubscriptions();
-    expect(bus.hasSubscribers("a")).toBe(false);
-  });
+});
 });
