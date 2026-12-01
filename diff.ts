@@ -8,28 +8,11 @@
   getHistory(): EventData[] {
     return [...this.eventHistory];
   }
-  getSubscriptions(): SubscriptionInfo[] {
-    const result: SubscriptionInfo[] = [];
-    for (const [eventType, subs] of this.subscribers) {
-      for (const subscriber of subs) {
-        result.push({
-          subscriberId: subscriber.id,
-          eventType,
-          active: true,
-        });
-      }
-    }
-    return result;
+  getSubscriberIds(): string[] {
+    return [...this.subscribers.values()].flat().map(subscriber => subscriber.id);
   }
   clearHistory(): void {
     this.eventHistory = [];
-  }
-  clearSubscriptions(eventType?: string): void {
-    if (eventType) {
-      this.subscribers.delete(eventType);
-    } else {
-      this.subscribers.clear();
-    }
   }
   getSubscriberCount(eventType: string): number {
     return this.subscribers.get(eventType)?.length || 0;
